@@ -7,7 +7,32 @@ config.hide_tab_bar_if_only_one_tab = true
 config.initial_cols = 120
 config.initial_rows = 24
 
-config.font = wezterm.font("Iosevka NF", {weight="Regular", stretch="Normal", style="Normal"})
+-- IosevkaTerm Nerd Font, Mono variant: icons are forced to one cell so prompt glyphs never misalign.
+config.font = wezterm.font("IosevkaTerm Nerd Font Mono", {weight="Regular", stretch="Normal", style="Normal"})
+
+-- [[ Translucent + blurred background (matches the Ghostty config) ]]
+config.window_background_opacity = 0.75
+
+local is_windows = wezterm.target_triple:find('windows') ~= nil
+if is_windows then
+  -- Acrylic = frosted-glass blur behind the window (Windows 11)
+  config.win32_system_backdrop = 'Acrylic'
+
+  -- zsh from MSYS2, started as a login shell in the Windows home dir,
+  -- with the Windows PATH inherited so native tools (nvim, rg, go, uv...) work.
+  config.set_environment_variables = {
+    MSYSTEM = 'UCRT64',
+    CHERE_INVOKING = '1',
+    MSYS2_PATH_TYPE = 'inherit',
+    MSYS = 'winsymlinks:nativestrict',
+  }
+  config.default_prog = { 'C:/msys64/usr/bin/zsh.exe', '-l' }
+  config.launch_menu = {
+    { label = 'zsh (MSYS2)', args = { 'C:/msys64/usr/bin/zsh.exe', '-l' } },
+    { label = 'PowerShell', args = { 'powershell.exe', '-NoLogo' } },
+    { label = 'Ubuntu (WSL)', args = { 'wsl.exe', '-d', 'Ubuntu', '--cd', '~' } },
+  }
+end
 
 -- [[ 1. New Quality-of-Life Additions ]]
 config.window_padding = {
