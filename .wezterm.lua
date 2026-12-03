@@ -18,19 +18,23 @@ if is_windows then
   -- Acrylic = frosted-glass blur behind the window (Windows 11)
   config.win32_system_backdrop = 'Acrylic'
 
-  -- zsh from MSYS2, started as a login shell in the Windows home dir,
-  -- with the Windows PATH inherited so native tools (nvim, rg, go, uv...) work.
-  config.set_environment_variables = {
-    MSYSTEM = 'UCRT64',
-    CHERE_INVOKING = '1',
-    MSYS2_PATH_TYPE = 'inherit',
-    MSYS = 'winsymlinks:nativestrict',
-  }
-  config.default_prog = { 'C:/msys64/usr/bin/zsh.exe', '-l' }
+  -- PowerShell 7 by default (MSYS2 zsh is far too slow when every process spawn is AV-scanned).
+  config.default_prog = { 'pwsh.exe', '-NoLogo' }
   config.launch_menu = {
-    { label = 'zsh (MSYS2)', args = { 'C:/msys64/usr/bin/zsh.exe', '-l' } },
-    { label = 'PowerShell', args = { 'powershell.exe', '-NoLogo' } },
+    { label = 'PowerShell 7', args = { 'pwsh.exe', '-NoLogo' } },
     { label = 'Ubuntu (WSL)', args = { 'wsl.exe', '-d', 'Ubuntu', '--cd', '~' } },
+    {
+      -- zsh from MSYS2 as a login shell, Windows PATH inherited so native tools work.
+      label = 'zsh (MSYS2)',
+      args = { 'C:/msys64/usr/bin/zsh.exe', '-l' },
+      set_environment_variables = {
+        MSYSTEM = 'UCRT64',
+        CHERE_INVOKING = '1',
+        MSYS2_PATH_TYPE = 'inherit',
+        MSYS = 'winsymlinks:nativestrict',
+      },
+    },
+    { label = 'Windows PowerShell 5.1', args = { 'powershell.exe', '-NoLogo' } },
   }
 end
 
