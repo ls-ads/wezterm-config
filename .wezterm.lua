@@ -7,8 +7,8 @@ config.hide_tab_bar_if_only_one_tab = true
 config.initial_cols = 120
 config.initial_rows = 24
 
--- IosevkaTerm Nerd Font, Mono variant: icons are forced to one cell so prompt glyphs never misalign.
-config.font = wezterm.font("IosevkaTerm Nerd Font Mono", {weight="Regular", stretch="Normal", style="Normal"})
+-- Iosevka Nerd Font, Mono variant: icons are forced to one cell so prompt glyphs never misalign.
+config.font = wezterm.font("Iosevka Nerd Font Mono", {weight="Regular", stretch="Normal", style="Normal"})
 
 -- [[ Translucent + blurred background (matches the Ghostty config) ]]
 config.window_background_opacity = 0.75
